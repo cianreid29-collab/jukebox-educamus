@@ -2,9 +2,11 @@
 
 Répertoire de ressources pour l’éducation musicale, réalisé à partir du classeur du GEP Musique de l’académie de Versailles. La V0.1 propose la recherche locale, les filtres combinables, les fiches par thèmes et sous-thèmes, deux mises en page et les modes clair et sombre.
 
+[Dépôt sur la Forge](https://forge.apps.education.fr/reidcian/jukebox-educamus)
+
 ## Ouvrir le catalogue
 
-Les 248 œuvres sont fournies avec le dépôt. Pour utiliser le catalogue avec un seul fichier, télécharger [l’index HTML autonome](hors-ligne/index.html) depuis GitHub et l’ouvrir dans un navigateur. Sur la page GitHub du fichier, choisir **Download raw file**.
+Les 248 œuvres sont fournies avec le dépôt. Pour utiliser le catalogue avec un seul fichier, télécharger [l’index HTML autonome](hors-ligne/index.html) depuis GitHub et l’ouvrir dans un navigateur. Sur la page GitHub du fichier, choisir **Download raw file**. Dans le catalogue, cliquer sur **Afficher toutes les œuvres** pour parcourir les 248 fiches, ou saisir une notion, un titre ou un nom d’artiste.
 
 Pour utiliser la version avec ses fichiers séparés, cloner ou décompresser l’intégralité du dépôt, puis ouvrir son `index.html` dans un navigateur récent. La recherche et les filtres fonctionnent directement depuis les fichiers. Les liens YouTube nécessitent une connexion. Les réglages d’interface sont mémorisés lorsque le navigateur autorise le stockage local.
 
@@ -52,8 +54,14 @@ Le dossier est compatible avec un hébergement statique à la racine ou en sous-
 
 L’application fonctionne en HTML, CSS et JavaScript, sans compte, sans API et sans collecte. YouTube reçoit une requête uniquement lorsque l’utilisateur suit un lien d’écoute.
 
-***Travail mené par le GEP musique avec l'aimable participation de professeurs de l'académie de Versailles - année 2025-26 - ©GEP Musique Versailles.***
+***Travail mené par le GEP musique avec l'aimable participation de professeurs de l'académie de Versailles - année 2026-2027 - ©GEP Musique Versailles.***
 
 ## Licences
 
 Le code original du projet est sous [licence MIT](LICENSE). Les dépendances gardent leurs propres licences. Les droits sur les contenus pédagogiques et les médias sont précisés dans [LICENCES-CONTENUS.md](LICENCES-CONTENUS.md).
+
+## Synchronisation GitHub → Forge
+
+La branche `main` de GitHub est la source de la synchronisation. L’Action **Synchroniser vers la Forge** envoie cette branche vers la Forge à chaque push sur `main`. Elle utilise le secret de dépôt `FORGE_TOKEN`, qui contient un jeton Forge valide avec la portée `write_repository`.
+
+Pour un premier envoi ou après le renouvellement du jeton, ouvrir **Actions → Synchroniser vers la Forge → Run workflow**, sélectionner `main` et lancer l’exécution. Le push s’arrête si les branches ont divergé. Comparer les commits et intégrer les modifications de la Forge avant de relancer.
