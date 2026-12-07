@@ -1,0 +1,47 @@
+# Jukebox Éducamus · V0.1
+
+Répertoire de ressources pour l’éducation musicale, réalisé à partir du classeur du GEP Musique de l’académie de Versailles. La V0.1 propose la recherche locale, les filtres combinables, les fiches par thèmes et sous-thèmes, deux mises en page et les modes clair et sombre.
+
+## Ouvrir le catalogue
+
+Le dépôt public contient les sources de l’application. La base du GEP est en attente de validation de sa licence. Pour consulter le catalogue localement, régénérer les données à partir d’une copie du classeur dont vous disposez, selon la procédure ci-dessous. Le dossier `data/` est exclu des commits par défaut.
+
+Ouvrir `index.html` dans un navigateur récent. La recherche et les filtres fonctionnent directement depuis les fichiers. Les liens YouTube nécessitent une connexion. Les réglages d’interface sont mémorisés lorsque le navigateur autorise le stockage local.
+
+Pour tester les fonctions PWA, lancer un serveur de fichiers depuis le dossier de l’application.
+
+```sh
+python3 -m http.server 3000 --bind 127.0.0.1
+```
+
+Ouvrir `http://localhost:3000`. Sur HTTPS ou localhost, le navigateur peut mettre le catalogue en cache et proposer son installation. Après la première mise en cache, la bibliothèque et la recherche restent utilisables hors connexion.
+
+## Utiliser la recherche
+
+Saisir plusieurs mots pour les rechercher ensemble dans une même association pédagogique. Les accents, la casse et les différences mineures de frappe sont pris en charge. Les fiches signalent les correspondances élargies. Les thèmes et sous-thèmes sont ordonnés selon leur meilleur résultat, puis les œuvres par pertinence dans chaque groupe.
+
+Les suggestions indiquent s’il s’agit d’un thème, d’un sous-thème, d’un style, d’une œuvre ou d’un artiste. Utiliser les flèches et Entrée ou cliquer pour reprendre une suggestion dans la barre.
+
+Les filtres se combinent sur la même association. Une œuvre apparaît une seule fois, sous son association la plus pertinente. Le volet de la fiche donne accès à toutes ses autres associations. Le filtre YouTube indique la présence d’une URL, dont la disponibilité peut évoluer.
+
+## Données
+
+Le classeur fourni contient une feuille, 272 lignes pédagogiques et 31 thèmes. La normalisation du couple titre et artiste et les rapprochements documentés pour « Chameleon » et « Barres techno » regroupent les lignes en 248 fiches. Les catégories affichées proviennent du classeur. La normalisation de recherche et d’affichage laisse les valeurs source intactes dans le JSON.
+
+Les sept colonnes et les coordonnées source sont conservées. Les 171 styles vides sont représentés par `null`. La cellule G135 contient une cible vidéo et une adresse de recherche affichée, toutes deux préservées. G228 fournit une adresse de recherche YouTube. Les URL sont vérifiées syntaxiquement à l’import, sans requête vers YouTube.
+
+Pour régénérer les données à partir d’un classeur validé, installer `openpyxl` dans un environnement Python local, puis exécuter :
+
+```sh
+python3 tools/convertir.py /chemin/vers/Jukebox-Educamus-base-de-donnees.xlsx
+```
+
+Le script vérifie les en-têtes et régénère `data/oeuvres.json` ainsi que `data/oeuvres.js`, utilisé en mode fichier. Conserver ensemble les deux sorties. Après validation de la diffusion, mettre à jour l’identifiant du cache dans `service-worker.js` lors de la publication de nouvelles données.
+
+## Hébergement et droits
+
+Le dossier est compatible avec un hébergement statique à la racine ou en sous-dossier. Après validation des droits, servir les fichiers en HTTPS depuis l’hébergement statique de la Forge. Publier ensemble l’interface et la version de données approuvée. La base pédagogique reste réservée à la validation par le GEP. La licence du code reste à arrêter pour la publication. Le fichier `LICENSE` distingue les deux périmètres.
+
+L’application fonctionne en HTML, CSS et JavaScript natifs, sans compte, sans API et sans collecte. YouTube reçoit une requête uniquement lorsque l’utilisateur suit un lien d’écoute.
+
+***Travail mené par le GEP musique avec l'aimable participation de professeurs de l'académie de Versailles - année 2025-26 - ©GEP Musique Versailles.***

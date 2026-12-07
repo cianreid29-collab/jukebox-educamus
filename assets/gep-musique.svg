@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-labelledby="title">
+  <title id="title">GEP EDMUS Versailles</title>
+  <defs>
+    <path id="top" d="M37 121a83 83 0 0 1 166 0"/>
+    <path id="bottom" d="M32 126a88 88 0 0 0 176 0"/>
+  </defs>
+  <circle cx="120" cy="120" r="118" fill="#0b0b0e"/>
+  <g fill="#fff" font-family="DejaVu Sans, sans-serif" font-weight="900" text-anchor="middle">
+    <text font-size="26"><textPath href="#top" startOffset="50%">GEP EDMUS</textPath></text>
+    <text font-size="25"><textPath href="#bottom" startOffset="50%">VERSAILLES</textPath></text>
+  </g>
+  <g stroke-width="14" stroke-linecap="round">
+    <path d="M20 115v10" stroke="#0751ab"/><path d="M39 89v59" stroke="#5077ed"/>
+    <path d="M57 105v28" stroke="#45bcea"/><path d="M75 76v86" stroke="#59d3db"/>
+    <path d="M93 112v14" stroke="#13b6bd"/><path d="M112 87v64" stroke="#008b91"/>
+    <path d="M133 74v90" stroke="#91d95e"/><path d="M154 61v109" stroke="#fae064"/>
+    <path d="M174 101v35" stroke="#ffba59"/><path d="M193 80v77" stroke="#ff9856"/>
+    <path d="M211 115v10" stroke="#ed3027"/>
+  </g>
+</svg>

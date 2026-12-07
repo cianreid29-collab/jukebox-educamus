@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr" data-appearance="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="Répertoire pédagogique du GEP Musique Versailles pour l’éducation musicale.">
+  <title>Jukebox Éducamus</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script defer src="assets/search.js"></script>
+  <script defer src="assets/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#catalogue">Aller au catalogue</a>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="./index.html"><img src="assets/icon.svg" width="38" height="38" alt=""><span>Jukebox <b>Éducamus</b></span></a>
+      <a class="about-link" href="#a-propos"><img src="assets/gep-musique.svg" width="32" height="32" alt="GEP Musique Versailles"><span>À propos</span></a>
+      <button class="icon-button" id="appearance" type="button" aria-label="Activer le mode sombre"></button>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="titre">
+      <div class="art">
+        <img src="assets/gep-musique.svg" width="228" height="228" alt="GEP EDMUS Versailles">
+        <div class="spectrum" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="hero-content">
+        <h1 id="titre">Jukebox Éducamus</h1>
+        <p class="intro">Des œuvres pour préparer vos séquences d’éducation musicale.</p>
+        <form id="search-form" role="search">
+          <label class="sr-only" for="query">Rechercher par thème, sous-thème, style, titre ou artiste</label>
+          <span class="search-icon" aria-hidden="true"></span>
+          <input id="query" type="search" placeholder="Thème, titre, artiste…" aria-controls="suggestions" autocomplete="off">
+          <ul id="suggestions" aria-label="Suggestions de recherche" hidden></ul>
+        </form>
+      </div>
+    </section>
+    <div class="catalogue" id="catalogue">
+      <aside class="filters" aria-labelledby="filter-title">
+        <div class="filter-head"><h2 id="filter-title">Filtres</h2><div class="filter-actions"><button type="button" id="toggle-filters" aria-controls="filter-controls" aria-expanded="false">Afficher</button><button type="button" id="reset">Réinitialiser</button></div></div>
+        <div id="filter-controls">
+        <label for="theme">Thème</label><select id="theme"><option value="">Aucun thème</option><option value="all:">Tous les thèmes</option></select>
+        <label for="subtheme">Sous-thème</label><select id="subtheme"><option value="">Aucun sous-thème</option><option value="all:">Tous les sous-thèmes</option></select>
+        <label for="style">Style musical</label><select id="style"><option value="">Aucun style</option><option value="all:">Tous les styles</option></select>
+        <label for="artist">Compositeur ou artiste</label><select id="artist"><option value="">Aucun compositeur ou artiste</option><option value="all:">Tous les artistes</option></select>
+        <label class="check"><input id="listenable" type="checkbox"> Avec un lien YouTube</label>
+        </div>
+      </aside>
+      <section class="results" aria-labelledby="result-title">
+        <div class="results-head"><div><h2 id="result-title" tabindex="-1">Catalogue des œuvres</h2><p id="count" role="status">Chargement du catalogue…</p></div>
+          <div class="view-switch" id="view-switch" hidden role="group" aria-label="Mode d’affichage">
+            <button type="button" id="cards" aria-label="Afficher les cartes" title="Cartes" aria-pressed="true"></button>
+            <button type="button" id="list" aria-label="Afficher la liste" title="Liste" aria-pressed="false"></button>
+          </div>
+        </div>
+        <div class="active-search" id="active-search" hidden>
+          <p>Recherche en cours <strong id="active-query"></strong></p>
+          <button type="button" id="clear-query">Effacer la recherche</button>
+        </div>
+        <div id="results"></div>
+      </section>
+    </div>
+    <section id="a-propos" class="about" aria-labelledby="about-title">
+      <img class="about-logo" src="assets/gep-musique.svg" width="76" height="76" alt="GEP Musique Versailles">
+      <h2 id="about-title">À propos</h2>
+      <p>Jukebox Éducamus est un répertoire pour les enseignants d’éducation musicale et chant choral, réalisé dans le cadre de la mutualisation des ressources du GEP Musique de l’académie de Versailles.</p>
+      <p>Source des données · Classeur pédagogique du GEP Musique Versailles, année 2026-2027.</p>
+      <p class="credit"><strong><em>Travail mené par le GEP musique avec l'aimable participation de professeurs de l'académie de Versailles - année 2026-2027 - ©GEP Musique Versailles.</em></strong></p>
+    </section>
+  </main>
+  <footer class="wrap footer"><span>Jukebox Éducamus</span><span>GEP Musique Versailles</span></footer>
+</body>
+</html>

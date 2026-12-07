@@ -1,0 +1,4 @@
+*.xlsx
+*.zip
+__pycache__/
+/Jukebox-Educamus*.html
