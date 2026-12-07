@@ -4,9 +4,9 @@ Répertoire de ressources pour l’éducation musicale, réalisé à partir du c
 
 ## Ouvrir le catalogue
 
-Le dépôt public contient les sources de l’application. La base du GEP est en attente de validation de sa licence. Pour consulter le catalogue localement, régénérer les données à partir d’une copie du classeur dont vous disposez, selon la procédure ci-dessous. Le dossier `data/` est exclu des commits par défaut.
+Les 248 œuvres sont fournies avec le dépôt. Pour utiliser le catalogue avec un seul fichier, télécharger [l’index HTML autonome](hors-ligne/index.html) depuis GitHub et l’ouvrir dans un navigateur. Sur la page GitHub du fichier, choisir **Download raw file**.
 
-Ouvrir `index.html` dans un navigateur récent. La recherche et les filtres fonctionnent directement depuis les fichiers. Les liens YouTube nécessitent une connexion. Les réglages d’interface sont mémorisés lorsque le navigateur autorise le stockage local.
+Pour utiliser la version avec ses fichiers séparés, cloner ou décompresser l’intégralité du dépôt, puis ouvrir son `index.html` dans un navigateur récent. La recherche et les filtres fonctionnent directement depuis les fichiers. Les liens YouTube nécessitent une connexion. Les réglages d’interface sont mémorisés lorsque le navigateur autorise le stockage local.
 
 Pour tester les fonctions PWA, lancer un serveur de fichiers depuis le dossier de l’application.
 
@@ -16,7 +16,7 @@ python3 -m http.server 3000 --bind 127.0.0.1
 
 Ouvrir `http://localhost:3000`. Sur HTTPS ou localhost, le navigateur peut mettre le catalogue en cache et proposer son installation. Après la première mise en cache, la bibliothèque et la recherche restent utilisables hors connexion.
 
-Pour créer un fichier HTML autonome après la conversion du classeur, exécuter `python3 tools/exporter_html.py` depuis le dossier du projet. Le fichier `Jukebox-Educamus-V0.1.html` contient les œuvres et reste privé en attendant la validation du GEP.
+Pour créer un fichier HTML autonome après la conversion du classeur, exécuter `python3 tools/exporter_html.py` depuis le dossier du projet. Le fichier `Jukebox-Educamus-V0.1.html` contient les œuvres. Pour mettre à jour l’exemplaire du dépôt, déplacer le fichier généré vers `hors-ligne/index.html`.
 
 ## Utiliser la recherche
 
@@ -44,11 +44,11 @@ Pour régénérer les données à partir d’un classeur validé, installer `ope
 python3 tools/convertir.py /chemin/vers/Jukebox-Educamus-base-de-donnees.xlsx
 ```
 
-Le script vérifie les en-têtes et régénère `data/oeuvres.json` ainsi que `data/oeuvres.js`, utilisé en mode fichier. Conserver ensemble les deux sorties. Après validation de la diffusion, mettre à jour l’identifiant du cache dans `service-worker.js` lors de la publication de nouvelles données.
+Le script vérifie les en-têtes et régénère `data/oeuvres.json` ainsi que `data/oeuvres.js`, utilisé en mode fichier. Conserver ensemble les deux sorties. Mettre à jour l’identifiant du cache dans `service-worker.js` lors de la publication de nouvelles données.
 
 ## Hébergement et droits
 
-Le dossier est compatible avec un hébergement statique à la racine ou en sous-dossier. Après validation des droits, servir les fichiers en HTTPS depuis l’hébergement statique de la Forge. Publier ensemble l’interface et la version de données approuvée. La base pédagogique reste réservée à la validation par le GEP. La licence du code reste à arrêter pour la publication. Le fichier `LICENSE` distingue les deux périmètres.
+Le dossier est compatible avec un hébergement statique à la racine ou en sous-dossier. Pour mettre l’application en ligne, servir les fichiers en HTTPS depuis un hébergement statique. Publier ensemble l’interface, la base et la version HTML autonome. Le fichier `LICENSE` distingue les deux périmètres.
 
 L’application fonctionne en HTML, CSS et JavaScript, sans compte, sans API et sans collecte. YouTube reçoit une requête uniquement lorsque l’utilisateur suit un lien d’écoute.
 

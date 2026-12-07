@@ -6,4 +6,4 @@
 - Maintenir les chemins relatifs et la compatibilité avec un hébergement statique, le mode fichier et le cache hors connexion.
 - Vérifier le chargement, la recherche multiterme, les filtres combinés, les fiches, les liens, le clavier et les modes d’affichage sur ordinateur et mobile.
 - Mettre à jour la version affichée, le changelog et l’identifiant de cache avec chaque livraison.
-- Attendre la validation de la licence des données par le GEP avant toute publication.
+- Régénérer `hors-ligne/index.html` après toute modification de l’interface ou des données. Préserver la mention du GEP.

@@ -2,6 +2,8 @@
 
 ## V0.1 · Révision de l’interface
 
+- Bibliothèque de 248 œuvres et fichier HTML autonome disponibles dans le dépôt.
+
 - Import local d’une bibliothèque Excel ou JSON, conservation dans le navigateur et restauration de la bibliothèque d’origine.
 
 - Accès direct à toutes les œuvres à la demande depuis le catalogue.
