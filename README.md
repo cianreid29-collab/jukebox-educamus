@@ -6,7 +6,9 @@ Répertoire de ressources pour l’éducation musicale, réalisé à partir du c
 
 ## Usage de l’intelligence artificielle
 
-Le développement de Jukebox Éducamus a été assisté par une IA générative (Codex), notamment pour le code, la documentation et les vérifications techniques. Les enseignants gardent la responsabilité du choix des œuvres et de leur exploitation pédagogique. Les notices affichées proviennent du classeur du GEP Musique Versailles.
+Jukebox Éducamus a été développé dans le cadre d’un travail collectif mené en réunion avec le GEP Musique Versailles. Une IA générative (Codex) a assisté le développement, notamment pour l’intégration technique du classeur du GEP, le code, la documentation et les vérifications techniques. Les enseignants gardent la responsabilité du choix des œuvres et de leur exploitation pédagogique. Les notices affichées proviennent du classeur du GEP.
+
+La participation du GEP au projet et les conditions de réutilisation des notices sont documentées séparément. La licence MIT couvre le code original. Les droits sur les contenus pédagogiques sont décrits dans [LICENCES-CONTENUS.md](LICENCES-CONTENUS.md).
 
 La recherche, les filtres et l’import de la bibliothèque s’exécutent dans le navigateur sans modèle génératif ni appel à un service d’IA. Les liens d’écoute renvoient vers YouTube. Cette distinction entre l’aide au développement et l’usage de l’application est documentée en référence au [cadre ministériel d’usage de l’IA en éducation](https://www.education.gouv.fr/cadre-d-usage-de-l-ia-en-education-450647).
 
