@@ -73,3 +73,10 @@ Le code original du projet est sous [licence MIT](LICENSE). Les dépendances gar
 La branche `main` de GitHub est la source de la synchronisation. L’Action **Synchroniser vers la Forge** envoie cette branche vers la Forge à chaque push sur `main`. Elle utilise le secret de dépôt `FORGE_TOKEN`, qui contient un jeton Forge valide avec la portée `write_repository`.
 
 Pour un premier envoi ou après le renouvellement du jeton, ouvrir **Actions → Synchroniser vers la Forge → Run workflow**, sélectionner `main` et lancer l’exécution. Le push s’arrête si les branches ont divergé. Comparer les commits et intégrer les modifications de la Forge avant de relancer.
+
+
+## Publication sur la Forge
+
+La configuration [GitLab Pages](.gitlab-ci.yml) publie l’interface statique à partir de `main`. Dans le projet Forge, ouvrir **Déployer → Pages → Domaines et paramètres**, puis décocher **Utiliser un domaine unique** pour obtenir l’adresse de la forme `https://reidcian.forge.apps.education.fr/jukebox-educamus/`. Les modifications de code et de contenu passent par GitHub et sont recopiées sur la Forge par l’Action de synchronisation.
+
+Pour contribuer ou proposer une correction, consulter le [guide de contribution](CONTRIBUTING.md).

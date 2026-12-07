@@ -1,0 +1,9 @@
+deploy-pages:
+  image: alpine:3.22
+  stage: deploy
+  script:
+    - mkdir -p public
+    - cp -r index.html manifest.webmanifest service-worker.js assets data hors-ligne public/
+  pages: true
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
