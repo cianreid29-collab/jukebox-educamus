@@ -16,6 +16,8 @@ python3 -m http.server 3000 --bind 127.0.0.1
 
 Ouvrir `http://localhost:3000`. Sur HTTPS ou localhost, le navigateur peut mettre le catalogue en cache et proposer son installation. Après la première mise en cache, la bibliothèque et la recherche restent utilisables hors connexion.
 
+Pour créer un fichier HTML autonome après la conversion du classeur, exécuter `python3 tools/exporter_html.py` depuis le dossier du projet. Le fichier `Jukebox-Educamus-V0.1.html` contient les œuvres et reste privé en attendant la validation du GEP.
+
 ## Utiliser la recherche
 
 Saisir plusieurs mots pour les rechercher ensemble dans une même association pédagogique. Les accents, la casse et les différences mineures de frappe sont pris en charge. Les fiches signalent les correspondances élargies. Les thèmes et sous-thèmes sont ordonnés selon leur meilleur résultat, puis les œuvres par pertinence dans chaque groupe.

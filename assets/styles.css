@@ -96,6 +96,11 @@ h1, h2, h3, h4, h5, p { margin: 0; }
 }
 #clear-query:hover { text-decoration: underline; }
 #result-title { scroll-margin-block: 16px; }
+.browse-all {
+  border: 1px solid var(--line); border-radius: 9px; background: var(--soft);
+  color: var(--accent); padding: 8px 12px; font-size: .85rem; font-weight: 750;
+}
+.browse-all:hover { text-decoration: underline; }
 .view-switch { display: flex; align-items: center; gap: 2px; padding: 4px; border: 1px solid var(--line); background: var(--surface); border-radius: 11px; }
 .view-switch[hidden] { display: none; }
 .view-switch button { display: grid; place-items: center; width: 34px; height: 32px; border-radius: 7px; border: 0; background: transparent; color: var(--muted); }

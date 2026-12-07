@@ -2,6 +2,8 @@
 
 ## V0.1 · Révision de l’interface
 
+- Accès direct à toutes les œuvres à la demande depuis le catalogue.
+
 - Choix « Aucun » par défaut et choix « Tous » explicite pour les listes de filtres.
 
 - Les fiches s’affichent à la saisie d’une recherche ou à l’activation d’un filtre.

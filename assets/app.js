@@ -242,6 +242,7 @@ function initialize(rows) {
     const linked = $('listenable').checked;
     const searching = Boolean(tokens.length || selected.length || linked);
     $('view-switch').hidden = !searching;
+    $('browse-all').hidden = searching;
     if (!searching) {
       $('count').textContent = 'Saisis un mot-clé ou choisis un filtre pour afficher les œuvres.';
       $('results').replaceChildren();
@@ -270,12 +271,18 @@ function initialize(rows) {
     updateSubthemes();
     update();
   }
+  $('browse-all').addEventListener('click', () => {
+    query.value = '';
+    $('theme').value = allOptions;
+    $('result-title').focus();
+    refreshTheme();
+  });
   query.addEventListener('input', update);
   query.addEventListener('focus', () => updateSuggestions(Search.tokenize(query.value)));
   $('search-form').addEventListener('submit', event => {
     event.preventDefault();
     menu.hidden = true;
-    if (query.value.trim()) $('result-title').focus();
+    if (Search.tokenize(query.value).length) $('result-title').focus();
   });
   $('clear-query').addEventListener('click', () => {
     query.value = '';
@@ -317,6 +324,6 @@ loadRows().then(rows => {
   }
 }).catch(error => {
   $('count').textContent = 'Impossible de charger le catalogue.';
-  $('results').append(el('p', 'empty', 'Vérifiez que les fichiers de données se trouvent dans le dossier data.'));
+  $('results').append(el('p', 'empty', 'Le catalogue nécessite les fichiers générés à partir du classeur. La procédure locale est dans le README du projet.'));
   console.error(error);
 });
