@@ -10,6 +10,8 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="assets/styles.css">
   <script defer src="assets/search.js"></script>
+  <script defer src="assets/vendor/xlsx.full.min.js"></script>
+  <script defer src="assets/library.js"></script>
   <script defer src="assets/app.js"></script>
 </head>
 <body>
@@ -51,6 +53,7 @@
       </aside>
       <section class="results" aria-labelledby="result-title">
         <div class="results-head"><div><h2 id="result-title" tabindex="-1">Catalogue des œuvres</h2><p id="count" role="status">Chargement du catalogue…</p></div>
+          <button type="button" class="browse-all" id="library-button" disabled>Mise à jour de la bibliothèque</button>
           <button type="button" class="browse-all" id="browse-all" hidden>Afficher toutes les œuvres</button>
           <div class="view-switch" id="view-switch" hidden role="group" aria-label="Mode d’affichage">
             <button type="button" id="cards" aria-label="Afficher les cartes" title="Cartes" aria-pressed="true"></button>
@@ -73,5 +76,16 @@
     </section>
   </main>
   <footer class="wrap footer"><span>Jukebox Éducamus</span><span>GEP Musique Versailles</span></footer>
+  <dialog id="library-dialog" aria-labelledby="library-title">
+    <form method="dialog" class="library-head">
+      <h2 id="library-title">Mise à jour de la bibliothèque</h2>
+      <button class="browse-all">Fermer</button>
+    </form>
+    <p id="library-summary"></p>
+    <label for="library-file">Importer une bibliothèque Excel (.xlsx) ou JSON</label>
+    <input id="library-file" type="file" accept=".xlsx,.json">
+    <p id="library-status" role="status"></p>
+    <button type="button" class="browse-all" id="library-restore" hidden>Rétablir la bibliothèque d’origine</button>
+  </dialog>
 </body>
 </html>

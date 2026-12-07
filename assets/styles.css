@@ -190,3 +190,21 @@ h1, h2, h3, h4, h5, p { margin: 0; }
   .about-link span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .hero { min-height: 0; }
 }
+
+#library-dialog {
+  width: min(100% - 32px, 530px); border: 1px solid var(--line); border-radius: 16px;
+  padding: clamp(16px, 4vw, 25px); background: var(--surface); color: var(--ink);
+}
+#library-dialog::backdrop { background: #000a; }
+.library-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px; }
+.library-head h2 { font-size: 1.15rem; }
+#library-summary, #library-status { margin-block: 12px; color: var(--muted); overflow-wrap: anywhere; }
+#library-dialog label { display: block; font-size: .9rem; font-weight: 650; }
+#library-file {
+  display: block; max-width: 100%; margin-top: 8px; padding: 8px; border: 1px dashed var(--line);
+  border-radius: 8px; background: var(--bg); color: var(--ink); cursor: pointer;
+}
+#library-file::file-selector-button {
+  background: var(--soft); color: var(--accent); border: 0; border-radius: 6px;
+  padding: 6px 9px; font: inherit; margin-inline-end: 8px; cursor: pointer;
+}

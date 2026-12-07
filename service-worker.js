@@ -1,16 +1,20 @@
 'use strict';
 
 const prefix = 'educamus:' + self.registration.scope + ':';
-const cacheName = prefix + 'v0.1-r10';
+const cacheName = prefix + 'v0.1-r11';
 const files = [
   './index.html', './assets/styles.css', './assets/search.js', './assets/app.js',
+  './assets/library.js', './assets/vendor/xlsx.full.min.js',
   './assets/icon.svg', './assets/gep-musique.svg', './assets/icon-192.png', './assets/icon-512.png',
-  './data/oeuvres.json', './manifest.webmanifest'
+  './manifest.webmanifest'
 ];
-const assetURLs = new Set(files.map(path => new URL(path, self.registration.scope).href));
+const assetURLs = new Set([...files, './data/oeuvres.json'].map(path => new URL(path, self.registration.scope).href));
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(files)).then(() => self.skipWaiting()));
+  event.waitUntil(caches.open(cacheName).then(async cache => {
+    await cache.addAll(files);
+    await cache.add('./data/oeuvres.json').catch(() => { /* Le dépôt public peut omettre la base. */ });
+  }).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', event => {

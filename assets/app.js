@@ -195,16 +195,29 @@ function renderGroups(matches) {
 }
 
 function initialize(rows) {
-  const works = Search.build(rows);
-  for (const field of filterIds) options(field, valuesFor(rows, field));
+  let works;
+  let categories;
   const query = $('query');
   const menu = $('suggestions');
-  const categories = [
+  const categoryLabels = [
     ['theme', 'Thème'], ['subtheme', 'Sous-thème'], ['style', 'Style'],
     ['title', 'Œuvre'], ['artist', 'Compositeur ou artiste']
-  ].map(([field, label]) => ({
-    label, entries: valuesFor(rows, field).map(value => ({ value, key: Search.normalize(value) }))
-  }));
+  ];
+  function replaceRows(next) {
+    rows = next;
+    works = Search.build(rows);
+    categories = categoryLabels.map(([field, label]) => ({
+      label, entries: valuesFor(rows, field).map(value => ({ value, key: Search.normalize(value) }))
+    }));
+    query.value = '';
+    for (const field of filterIds) {
+      $(field).value = '';
+      options(field, valuesFor(rows, field));
+    }
+    $('listenable').checked = false;
+    update();
+    return works.length;
+  }
   function updateSuggestions(tokens) {
     if (document.activeElement !== query || !tokens.length) {
       menu.hidden = true;
@@ -248,8 +261,13 @@ function initialize(rows) {
     const filters = selected.filter(([, value]) => value !== allOptions);
     const linked = $('listenable').checked;
     const searching = Boolean(tokens.length || selected.length || linked);
-    $('view-switch').hidden = !searching;
-    $('browse-all').hidden = searching;
+    $('view-switch').hidden = !searching || !works.length;
+    $('browse-all').hidden = searching || !works.length;
+    if (!works.length) {
+      $('count').textContent = 'Importe une bibliothèque pour afficher les œuvres.';
+      $('results').replaceChildren();
+      return;
+    }
     if (!searching) {
       $('count').textContent = 'Saisis un mot-clé ou choisis un filtre pour afficher les œuvres.';
       $('results').replaceChildren();
@@ -321,16 +339,11 @@ function initialize(rows) {
     $('listenable').checked = false;
     refreshTheme();
   });
-  update();
+  replaceRows(rows);
+  return replaceRows;
 }
 
-loadRows().then(rows => {
-  initialize(rows);
-  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-    navigator.serviceWorker.register('./service-worker.js').catch(() => { /* Le catalogue reste utilisable. */ });
-  }
-}).catch(error => {
-  $('count').textContent = 'Impossible de charger le catalogue.';
-  $('results').append(el('p', 'empty', 'Le catalogue nécessite les fichiers générés à partir du classeur. La procédure locale est dans le README du projet.'));
-  console.error(error);
-});
+Library.mount(loadRows, initialize);
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  navigator.serviceWorker.register('./service-worker.js').catch(() => { /* Le catalogue reste utilisable. */ });
+}

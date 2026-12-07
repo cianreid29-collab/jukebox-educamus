@@ -26,6 +26,12 @@ Les suggestions indiquent s’il s’agit d’un thème, d’un sous-thème, d�
 
 Les filtres se combinent sur la même association. Une œuvre apparaît une seule fois, sous son association la plus pertinente. Le volet de la fiche donne accès à toutes ses autres associations. Le filtre YouTube indique la présence d’une URL, dont la disponibilité peut évoluer.
 
+## Mettre à jour la bibliothèque dans le navigateur
+
+Dans le catalogue, cliquer sur **Mise à jour de la bibliothèque**, puis sélectionner un fichier Excel `.xlsx` au format du classeur Éducamus ou le JSON généré par le convertisseur (`data/oeuvres.json`). L’import remplace la bibliothèque active. Le navigateur conserve la bibliothèque importée pour les prochaines ouvertures lorsqu’il autorise le stockage local. Utiliser **Rétablir la bibliothèque d’origine** pour retrouver la base fournie avec la version ouverte.
+
+Le fichier est lu sur l’appareil. La bibliothèque embarquée dans le fichier HTML reste intacte. La lecture Excel repose sur SheetJS Community Edition 0.20.3 sous licence Apache 2.0, fournie dans `assets/vendor/`.
+
 ## Données
 
 Le classeur fourni contient une feuille, 272 lignes pédagogiques et 31 thèmes. La normalisation du couple titre et artiste et les rapprochements documentés pour « Chameleon » et « Barres techno » regroupent les lignes en 248 fiches. Les catégories affichées proviennent du classeur. La normalisation de recherche et d’affichage laisse les valeurs source intactes dans le JSON.
@@ -44,6 +50,6 @@ Le script vérifie les en-têtes et régénère `data/oeuvres.json` ainsi que `d
 
 Le dossier est compatible avec un hébergement statique à la racine ou en sous-dossier. Après validation des droits, servir les fichiers en HTTPS depuis l’hébergement statique de la Forge. Publier ensemble l’interface et la version de données approuvée. La base pédagogique reste réservée à la validation par le GEP. La licence du code reste à arrêter pour la publication. Le fichier `LICENSE` distingue les deux périmètres.
 
-L’application fonctionne en HTML, CSS et JavaScript natifs, sans compte, sans API et sans collecte. YouTube reçoit une requête uniquement lorsque l’utilisateur suit un lien d’écoute.
+L’application fonctionne en HTML, CSS et JavaScript, sans compte, sans API et sans collecte. YouTube reçoit une requête uniquement lorsque l’utilisateur suit un lien d’écoute.
 
 ***Travail mené par le GEP musique avec l'aimable participation de professeurs de l'académie de Versailles - année 2025-26 - ©GEP Musique Versailles.***
