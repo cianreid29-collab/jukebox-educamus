@@ -4,6 +4,12 @@ Répertoire de ressources pour l’éducation musicale, réalisé à partir du c
 
 [Dépôt sur la Forge](https://forge.apps.education.fr/reidcian/jukebox-educamus)
 
+## Usage de l’intelligence artificielle
+
+Le développement de Jukebox Éducamus a été assisté par une IA générative (Codex), notamment pour le code, la documentation et les vérifications techniques. Les enseignants gardent la responsabilité du choix des œuvres et de leur exploitation pédagogique. Les notices affichées proviennent du classeur du GEP Musique Versailles.
+
+La recherche, les filtres et l’import de la bibliothèque s’exécutent dans le navigateur sans modèle génératif ni appel à un service d’IA. Les liens d’écoute renvoient vers YouTube. Cette distinction entre l’aide au développement et l’usage de l’application est documentée en référence au [cadre ministériel d’usage de l’IA en éducation](https://www.education.gouv.fr/cadre-d-usage-de-l-ia-en-education-450647).
+
 ## Ouvrir le catalogue
 
 Les 248 œuvres sont fournies avec le dépôt. Pour utiliser le catalogue avec un seul fichier, télécharger [l’index HTML autonome](hors-ligne/index.html) depuis GitHub et l’ouvrir dans un navigateur. Sur la page GitHub du fichier, choisir **Download raw file**. Dans le catalogue, cliquer sur **Afficher toutes les œuvres** pour parcourir les 248 fiches, ou saisir une notion, un titre ou un nom d’artiste.
