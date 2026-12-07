@@ -48,8 +48,12 @@ Le script vérifie les en-têtes et régénère `data/oeuvres.json` ainsi que `d
 
 ## Hébergement et droits
 
-Le dossier est compatible avec un hébergement statique à la racine ou en sous-dossier. Pour mettre l’application en ligne, servir les fichiers en HTTPS depuis un hébergement statique. Publier ensemble l’interface, la base et la version HTML autonome. Le fichier `LICENSE` distingue les deux périmètres.
+Le dossier est compatible avec un hébergement statique à la racine ou en sous-dossier. Pour mettre l’application en ligne, servir les fichiers en HTTPS depuis un hébergement statique. Publier ensemble l’interface, la base et la version HTML autonome.
 
 L’application fonctionne en HTML, CSS et JavaScript, sans compte, sans API et sans collecte. YouTube reçoit une requête uniquement lorsque l’utilisateur suit un lien d’écoute.
 
 ***Travail mené par le GEP musique avec l'aimable participation de professeurs de l'académie de Versailles - année 2025-26 - ©GEP Musique Versailles.***
+
+## Licences
+
+Le code original du projet est sous [licence MIT](LICENSE). Les dépendances gardent leurs propres licences. Les droits sur les contenus pédagogiques et les médias sont précisés dans [LICENCES-CONTENUS.md](LICENCES-CONTENUS.md).
