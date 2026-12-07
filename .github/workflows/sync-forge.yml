@@ -1,0 +1,52 @@
+name: Synchroniser vers la Forge
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-forge-main
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Récupérer main
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Envoyer main vers la Forge
+        shell: bash
+        env:
+          FORGE_TOKEN: ${{ secrets.FORGE_TOKEN }}
+          GIT_TERMINAL_PROMPT: '0'
+        run: |
+          if [[ -z "$FORGE_TOKEN" ]]; then
+            echo '::error::Ajoutez le secret FORGE_TOKEN avec un jeton Forge disposant de write_repository.'
+            exit 1
+          fi
+
+          askpass="$(mktemp)"
+          trap 'rm -f "$askpass"' EXIT
+          cat > "$askpass" <<'EOF'
+          #!/bin/sh
+          case "$1" in
+            *Username*) printf '%s\n' 'reidcian' ;;
+            *Password*) printf '%s\n' "$FORGE_TOKEN" ;;
+            *) exit 1 ;;
+          esac
+          EOF
+          chmod 700 "$askpass"
+          GIT_ASKPASS="$askpass" LC_ALL=C git -c credential.helper= push \
+            https://forge.apps.education.fr/reidcian/jukebox-educamus.git \
+            HEAD:refs/heads/main
