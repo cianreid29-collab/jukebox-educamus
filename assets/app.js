@@ -2,9 +2,16 @@
 
 const $ = id => document.getElementById(id);
 const collator = new Intl.Collator('fr', { sensitivity: 'base' });
+const sessionPreferences = new Map();
 const preferences = {
-  read(key) { try { return localStorage.getItem('educamus-' + key); } catch { return null; } },
-  write(key, value) { try { localStorage.setItem('educamus-' + key, value); } catch { /* Stockage indisponible. */ } }
+  read(key) {
+    if (sessionPreferences.has(key)) return sessionPreferences.get(key);
+    try { return localStorage.getItem('educamus-' + key); } catch { return null; }
+  },
+  write(key, value) {
+    sessionPreferences.set(key, value);
+    try { localStorage.setItem('educamus-' + key, value); } catch { /* Réglage conservé pour la session. */ }
+  }
 };
 const icons = {
   moon: '<path d="M20 15.4A8.5 8.5 0 0 1 8.6 4 8.5 8.5 0 1 0 20 15.4Z"/>',

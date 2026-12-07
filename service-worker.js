@@ -1,7 +1,7 @@
 'use strict';
 
 const prefix = 'educamus:' + self.registration.scope + ':';
-const cacheName = prefix + 'v0.1-r9';
+const cacheName = prefix + 'v0.1-r10';
 const files = [
   './index.html', './assets/styles.css', './assets/search.js', './assets/app.js',
   './assets/icon.svg', './assets/gep-musique.svg', './assets/icon-192.png', './assets/icon-512.png',
